@@ -17,12 +17,15 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "bedrooms": {"type": ["integer", "null"]},
+        # null (not 0) when the listing doesn't mention parking: "no info" != "no parking".
+        "parking_spaces": {"type": ["integer", "null"], "minimum": 0,
+                           "description": "Off-street car spaces (garage, carport, driveway); null if not mentioned"},
         "north_facing_living": {"type": "string", "enum": ["yes", "no", "unknown"]},
         "renovation_needed": {"type": "string", "enum": ["none", "cosmetic", "major", "unknown"]},
         "red_flags": {"type": "array", "items": {"type": "string"}},
         "evidence": {"type": "string", "description": "Short quotes from the text supporting the answers"},
     },
-    "required": ["bedrooms", "north_facing_living", "renovation_needed", "red_flags", "evidence"],
+    "required": ["bedrooms", "parking_spaces", "north_facing_living", "renovation_needed", "red_flags", "evidence"],
 }
 
 DESCRIPTION = """Charming 1950s solid brick home on 650sqm. Three generous bedrooms, original kitchen
