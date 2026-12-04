@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tiny": {
+      "command": "uv",
+      "args": ["run", "--no-project", "python", "python/mcp_servers/tiny_server.py"]
+    },
+    "property-tools": {
+      "command": "cmd",
+      "args": ["/c", "npx", "tsx", "typescript/src/02-mcp-server.ts"]
+    },
+    "playwright": {
+      "command": "cmd",
+      "args": ["/c", "npx", "@playwright/mcp@latest"]
+    }
+  }
+}

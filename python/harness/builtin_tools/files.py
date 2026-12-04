@@ -39,7 +39,9 @@ class Workspace:
         return p
 
     def rel(self, p: Path) -> str:
-        return str(p.relative_to(self.root)) or "."
+        # as_posix(): always show "/" so tool output (and what the model sees) is
+        # the same on Windows as on macOS/Linux; Windows accepts "/" in paths too.
+        return p.relative_to(self.root).as_posix() or "."
 
 
 def make_file_tools(root: str | Path, *, writes_need_approval: bool = True) -> list[Tool]:
