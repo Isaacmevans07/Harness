@@ -16,6 +16,12 @@ import sys
 
 import httpx
 
+from harness.cli import load_dotenv
+
+# Read API keys from the repo's .env (like the other examples do), so you never
+# have to paste a key into code. Real environment variables still win.
+load_dotenv()
+
 QUESTION = "In one sentence: what is an AI agent harness?"
 
 
@@ -44,7 +50,9 @@ def openai_compatible(base_url: str, model: str, key: str = "") -> dict:
         headers={"authorization": f"Bearer {key}"} if key else {},
         json={
             "model": model,
-            "max_tokens": 200,
+            # Thinking models (Gemini 3.x, Qwen 3.5) spend hidden reasoning tokens out of
+            # this same budget; 200 cut the answer off (finish_reason "length").
+            "max_tokens": 1000,
             "messages": [
                 {"role": "system", "content": "You are concise."},  # system is just another message here
                 {"role": "user", "content": QUESTION},
