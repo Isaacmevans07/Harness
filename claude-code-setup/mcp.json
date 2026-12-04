@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "tiny": {
+      "command": "python3",
+      "args": ["python/mcp_servers/tiny_server.py"]
+    },
+    "property-tools": {
+      "command": "npx",
+      "args": ["tsx", "typescript/src/02-mcp-server.ts"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["@playwright/mcp@latest"]
+    }
+  }
+}

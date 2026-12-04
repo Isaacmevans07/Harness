@@ -1,0 +1,25 @@
+# Copy to criteria.toml and edit. Every field maps to property_finder.models.Criteria.
+budget_max = 650000
+stretch_pct = 5                      # also show "stretch" listings up to 5% over budget
+state = "SA"
+suburbs = ["Prospect", "Kilburn", "Enfield", "Woodville", "Mile End", "Plympton"]
+property_types = ["House", "Townhouse"]
+min_bedrooms = 3
+min_bathrooms = 1
+min_carspaces = 1
+
+# Distance anchor (Adelaide CBD, Victoria Square). Swap in your uni or workplace.
+anchor_name = "Adelaide CBD"
+anchor_lat = -34.9285
+anchor_lon = 138.6007
+max_distance_km = 12
+
+# Fuzzy criteria the LLM judge checks in each listing's text (yes / no / unknown + evidence quote).
+must_have = ["no major renovation needed"]
+nice_to_have = ["north-facing living or backyard", "walking distance to public transport", "off-street parking"]
+
+[weights]
+price = 3.0
+space = 1.5
+distance = 2.0
+nice = 2.0

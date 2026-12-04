@@ -1,0 +1,29 @@
+{
+  "name": "agent-harness-course-ts",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript half of the AI Harnesses and Agents course: mini agent, MCP server, Playwright, Claude Agent SDK.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "mini-agent": "tsx src/01-mini-agent.ts",
+    "mcp-server": "tsx src/02-mcp-server.ts",
+    "snapshot": "tsx src/03-playwright-snapshot.ts",
+    "agent-sdk": "tsx src/04-agent-sdk.ts",
+    "typecheck": "tsc --noEmit",
+    "browsers": "playwright install chromium"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.336",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "playwright": "^1.65.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

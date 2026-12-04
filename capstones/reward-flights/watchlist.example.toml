@@ -1,0 +1,22 @@
+# Copy to watchlist.toml. `python -m flights scan watchlist.toml` checks each entry
+# and alerts only on availability it hasn't seen before. Schedule it (chapter 14):
+#   macOS:   launchd plist or `crontab -e`  ->  0 */6 * * *  cd ~/Developer/agent-harness-course/capstones/reward-flights && uv run python -m flights scan watchlist.toml
+#   Windows: Task Scheduler -> "uv run python -m flights scan watchlist.toml" every 6 hours
+# Each entry costs ~1 API call per scan. 5 entries x 4 scans/day = 20 of your 1,000 daily calls.
+
+[[watch]]
+name = "Tokyo business, May"
+origins = ["ADL", "MEL", "SYD"]
+destinations = ["HND", "NRT"]
+start_date = "2027-05-01"
+end_date = "2027-05-31"
+cabins = ["business"]
+max_points = 150000
+
+[[watch]]
+name = "London premium/business, September"
+origins = ["ADL", "PER", "SYD", "MEL"]
+destinations = ["LHR"]
+start_date = "2027-09-01"
+end_date = "2027-09-30"
+cabins = ["premium", "business"]
